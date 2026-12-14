@@ -1,6 +1,6 @@
 ---
 name: rikaz-tickets
-description: Daily brief, department summary and overdue follow-up for the Rikaz tickets system through its rikaz-tickets MCP server; use it when the user asks for «الموجز», «البلاغات المتأخرة», «ملخص القسم», a daily brief, overdue tickets or a department summary.
+description: Daily brief, department summary, overdue follow-up and ticket actions for the Rikaz tickets system through its rikaz-tickets MCP server; use it when the user asks for «الموجز», «البلاغات المتأخرة», «ملخص القسم», a daily brief, overdue tickets or a department summary, or asks to raise, follow up or update a ticket («ارفع بلاغ», «استلم البلاغ», «أنجز البلاغ», «صعّد البلاغ»).
 ---
 
 # Rikaz tickets
@@ -57,7 +57,25 @@ Open statuses: New, Acknowledged, In progress, On hold, Pending confirmation.
 1. Call `list_tickets` with `overdue: true`.
 2. Sort by priority (Emergency, Urgent, Normal), then by how long past the target time.
 3. For each ticket, suggest one next step taken from its `allowed_actions` (read it with `get_ticket` when needed). Suggest only. Do not run any action unless the user asks for it.
-4. If the user asks you to act, follow the server rules: the employee's real name is required, and some actions need a reason.
+4. If the user asks you to act, follow **Acting on tickets** below.
+
+## Acting on tickets
+
+1. Act only when the user asks. Before each action, restate it in one line (ticket number · action · employee name) and wait for the user's yes.
+2. Employee name: ask for the real name of the employee carrying out the action once per session, and reuse it. Never use your own name or a placeholder.
+3. Use only the actions listed in the ticket's `allowed_actions` (from `get_ticket`). If the action the user wants is not listed, explain why and do not try it.
+4. Reasons (hold, reject, cancel, reopen, escalate) come from the user, in their words. Never write one yourself.
+5. Raising a ticket: take the department, category and room ids from `list_lookups`, and ask the user for anything missing. Never choose Emergency unless the user said so.
+6. After the action, report the new status from the result in one line. Completing a ticket may close it directly, depending on the system's closing setting; report the status the result returns.
+7. Errors:
+   - `employee_name_required` or `employee_name_invalid`: ask the user for the employee's name.
+   - `invalid_transition`: call `get_ticket`, then tell the user the current status and what is possible now.
+   - `duplicate_open`: show the existing ticket and offer to follow it up. Do not retry.
+   - `duplicate_suspected`: show the ticket closed today. Retry with `confirm_duplicate: true` only if the user says they still want a new ticket.
+   - `expedite_cooldown`: say when expediting can be repeated, in Riyadh time.
+   - `escalation_open` or `already_handled`: say it is already being followed up.
+   - `rate_limited`: wait, and do not retry in a loop.
+   - `forbidden`: this account does not have permission. Do not look for a workaround.
 
 ## Numbers
 

@@ -4,9 +4,9 @@ Agent skills for the Rikaz tickets system.
 
 | Skill | What it does |
 |---|---|
-| [`rikaz-tickets`](skills/rikaz-tickets/SKILL.md) | Daily brief, department summary and overdue follow-up, written the way the system shows them. |
+| [`rikaz-tickets`](skills/rikaz-tickets/SKILL.md) | Daily brief, department summary and overdue follow-up, written the way the system shows them, and ticket actions with a confirmation before each one. |
 
-The skill is recommended for better results. The core rules (the employee name on every action, permissions and scope) come from the system's MCP server automatically. The skill only shapes how the agent presents results.
+The skill is recommended for better results. The core rules (the employee name on every action, permissions and scope) come from the system's MCP server automatically. The skill shapes how the agent presents results and carries out actions.
 
 ## Requirement
 
